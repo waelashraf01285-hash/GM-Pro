@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#a78bfa" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="GM Pro" />
+    <meta
+      name="description"
+      content="تطبيق تحويل الجسم – تتبع السعرات والتمارين والمشروبات"
+    />
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json" />
+
+    <!-- App Icons -->
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="icons/icon-192.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="512x512"
+      href="icons/icon-512.png"
+    />
+    <title>🔥 Wael Ashraf – Body Transformation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+
+  <body>
+    <div id="app">
+      <div id="app-header"></div>
+      <div id="main-content"></div>
+    </div>
+
+    <!-- Floating AI Button with Pulse -->
+    <div onclick="router.navigate('ai_coach')" style="position:fixed; bottom:90px; right:18px; z-index:999;">
+      <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:55px; height:55px; border-radius:50%; background:rgba(124,58,237,0.3); animation:aiPulse 2s ease-in-out infinite;"></div>
+      <div style="width:55px; height:55px; background:linear-gradient(135deg,#7c3aed,#a78bfa); backdrop-filter:blur(10px); border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 25px rgba(124,58,237,0.5); cursor:pointer; border:2px solid rgba(255,255,255,0.25); transition:transform 0.15s; position:relative;" onmousedown="this.style.transform='scale(0.9)';" onmouseup="this.style.transform='scale(1)';">
+        <span style="font-size:26px;">🤖</span>
+      </div>
+    </div>
+
+    <!-- Premium Navigation Bar -->
+    <nav style="background:linear-gradient(180deg,rgba(10,10,20,0.95),rgba(5,5,15,0.98)); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border-top:1px solid rgba(124,58,237,0.2); box-shadow:0 -5px 30px rgba(0,0,0,0.5);">
+      <div class="nav-item active" data-page="dashboard">
+        <span class="nav-icon">🏠</span>
+        <span>الرئيسية</span>
+      </div>
+      <div class="nav-item" data-page="plan">
+        <span class="nav-icon">⭐</span>
+        <span>أكل اليوم</span>
+      </div>
+      <div class="nav-item" data-page="food">
+        <span class="nav-icon">🍲</span>
+        <span>الأكل</span>
+      </div>
+      <div class="nav-item" data-page="workout">
+        <span class="nav-icon">💪</span>
+        <span>التمارين</span>
+      </div>
+
+      <div class="nav-item" data-page="drinks">
+        <span class="nav-icon">💧</span>
+        <span>الماء</span>
+      </div>
+
+      <div class="nav-item" data-page="medicine">
+        <span class="nav-icon">💊</span>
+        <span>الدواء</span>
+      </div>
+
+      <div class="nav-item" data-page="tracking">
+        <span class="nav-icon">📈</span>
+        <span>القياسات</span>
+      </div>
+
+      <div class="nav-item" data-page="calculator">
+        <span class="nav-icon">📊</span>
+        <span>الدهون</span>
+      </div>
+    </nav>
+
+    <script src="data.js"></script>
+    <script src="gym-engine.js"></script>
+    <script src="app.js"></script>
+
+    <!-- PWA Service Worker Registration -->
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker
+            .register("./service-worker.js")
+            .then((reg) => console.log("✅ GM Pro SW registered:", reg.scope))
+            .catch((err) => console.log("❌ SW registration failed:", err));
+        });
+      }
+    </script>
+  </body>
+</html>
